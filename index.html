@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gesture TODO — Hand-Tracked Task Manager</title>
+
+  <!-- Fonts: Exo 2 (UI chrome) + DM Sans (card text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- p5.js renders the webcam + cards onto this canvas -->
+  <div id="canvas-wrap"></div>
+
+  <!-- ── Sidebar panel (HTML overlay, z-index above canvas) ── -->
+  <aside id="sidebar">
+
+    <div class="sidebar-top">
+      <div class="brand">
+        <span class="brand-icon">✋</span>
+        <div class="brand-text">
+          <h1>GestureTODO</h1>
+          <p>Hand-tracked task manager</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- New task input -->
+      <div class="add-section">
+        <label class="section-label">NEW TASK</label>
+        <div class="input-row">
+          <input
+            type="text"
+            id="task-input"
+            placeholder="What needs to be done?"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <button id="add-btn">
+          <span class="btn-plus">+</span>
+          <span>Add Task</span>
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Instructions -->
+      <div class="instructions">
+        <label class="section-label">HOW TO USE</label>
+
+        <div class="instruction">
+          <div class="instr-icon pinch-icon">🤏</div>
+          <div class="instr-text">
+            <strong>Grab &amp; Reorder</strong>
+            <span>Pinch over a card body and drag</span>
+          </div>
+        </div>
+
+        <div class="instruction">
+          <div class="instr-icon check-icon">☑</div>
+          <div class="instr-text">
+            <strong>Toggle Done</strong>
+            <span>Pinch over the checkbox</span>
+          </div>
+        </div>
+
+        <div class="instruction">
+          <div class="instr-icon del-icon">✕</div>
+          <div class="instr-text">
+            <strong>Delete Task</strong>
+            <span>Pinch over the × button</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status / model indicator -->
+    <div class="sidebar-bottom">
+      <div class="divider"></div>
+      <div id="cam-status">
+        <span id="status-dot" class="dot dot--loading"></span>
+        <span id="status-text">Loading hand model…</span>
+      </div>
+      <div id="task-count"></div>
+    </div>
+
+  </aside>
+
+  <!-- ── CDN scripts ── -->
+  <!-- p5.js v1.9.0 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <!-- ml5.js v0.12.2 — last stable version with handpose -->
+  <script src="https://unpkg.com/ml5@0.12.2/dist/ml5.min.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
